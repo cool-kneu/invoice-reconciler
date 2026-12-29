@@ -2,7 +2,7 @@
 status: current
 mode: greenfield-bootstrap
 updated_at: "2026-12-29"
-reflects_commit: "75dbb6a"
+reflects_commit: "f135d4e"
 ---
 
 # Architecture map: invoice-reconciler
