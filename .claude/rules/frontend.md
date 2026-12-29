@@ -2,6 +2,7 @@
 paths:
   - "resources/**"
   - "app/Modules/*/Http/**"
+  - "app/Modules/Intake/**"
 ---
 
 # Веб-інтерфейс
