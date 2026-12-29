@@ -20,9 +20,8 @@
       "Bash(ruff format)",
       "Bash(mypy *)",
       "Bash(mypy)",
-      "Bash(python3 -m unittest discover -s python/tests)",
-      "Bash(python3 -m unittest discover -s python/tests *)",
-      "Bash(python3 python/calc/cli.py)",
+      "Bash(python3 -m unittest discover -s calc-service/tests -t calc-service)",
+      "Bash(python3 -m unittest discover -s calc-service/tests -t calc-service *)",
       "Bash(python3 --version)",
       "Bash(git diff *)",
       "Bash(git status)",
@@ -36,6 +35,7 @@
       "Bash(make test)",
       "Bash(make build)",
       "Bash(make clean)",
+      "Bash(make lint)",
       "Read",
       "Glob",
       "Grep"
@@ -81,7 +81,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -c 'import json,os,sys; p=json.load(sys.stdin).get(\"tool_input\",{}).get(\"file_path\",\"\"); r=os.path.relpath(p, os.getcwd()) if p else \"\"; sys.exit(0 if r.startswith(\"python\" + os.sep) else 1)' || exit 0; out=$(python3 -m unittest discover -s python/tests 2>&1) || { printf '%s\\n' \"$out\" | tail -40 >&2; exit 2; }",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 -c 'import json,os,sys; p=json.load(sys.stdin).get(\"tool_input\",{}).get(\"file_path\",\"\"); r=os.path.relpath(p, os.getcwd()) if p else \"\"; sys.exit(0 if r.startswith(\"calc-service\" + os.sep) else 1)' || exit 0; out=$(docker compose run --rm --no-deps -T calc-service python -m unittest discover -s tests -t . 2>&1) || { printf '%s\\n' \"$out\" | tail -40 >&2; exit 2; }",
             "timeout": 120
           }
         ]
