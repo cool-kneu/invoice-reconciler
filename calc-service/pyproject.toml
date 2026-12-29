@@ -1,0 +1,26 @@
+[project]
+name = "calc-service"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.170",
+    "uvicorn>=0.58",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx2>=2.18",
+    "mypy==2.5.0",
+    "ruff==0.17.8",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
+# Без цієї секції Ruff не бачить конфіг і з кореня репозиторію вважає app стороннім пакетом.
+[tool.ruff]
+src = ["."]

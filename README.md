@@ -1,4 +1,4 @@
-![img.png](img.png)# AI-агент звірки накладних із замовленнями
+# AI-агент звірки накладних із замовленнями
 
 Pet-проєкт: спрощений аналог Rossum / Nanonets / Dext.
 
@@ -51,7 +51,7 @@ graph LR
 
 ## Архітектура
 
-Система поділена на 6 bounded contexts: Auth, Intake, Extraction, Matching, Reconciliation, Reporting. Події та правила взаємодії описані в [bc-map.md](bc-map.md).
+Система поділена на 6 bounded contexts: Auth, Intake, Extraction, Matching, Reconciliation, Reporting. Події та правила взаємодії описані в [docs/bc-map.md](docs/bc-map.md).
 
 ## Межі першої версії
 
@@ -59,4 +59,32 @@ graph LR
 
 ## Запуск
 
-Інструкція з’явиться разом із першою робочою версією.
+Потрібні Git, Docker із Compose v2 та `make`. PHP, Node, Python і PostgreSQL на хості не потрібні.
+
+```sh
+git clone <url репозиторію>
+cd invoice-reconciler
+make dev
+```
+
+Застосунок відкриється на http://127.0.0.1:8000. Перший запуск довший: завантажуються образи й залежності. `make dev` також виконує міграції; після `git pull` запустіть його ще раз.
+
+| Дія | Команда |
+|---|---|
+| Зупинити | `make down` |
+| Логи | `make logs` |
+| Тести | `make test` |
+| Лінтери та межі модулів | `make lint` |
+| Інший порт | `APP_PORT=8080 make dev` |
+
+### Налаштування
+
+Файл `.env` не обов’язковий. Щоб перевизначити значення, виконайте `cp .env.example .env` і заповніть потрібне. `DB_DATABASE`, `DB_USERNAME` і `DB_PASSWORD` застосовуються лише під час першого створення бази.
+
+### Linux
+
+- Потрібні Docker Engine із плагіном `docker-compose-plugin`; старий `docker-compose` v1 не підійде.
+- Запускайте без `sudo` (користувач у групі `docker`), інакше файли проєкту належатимуть `root`.
+- Без `make`: `HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up --build --wait`.
+
+> `compose.yaml` призначений лише для розробки. Не використовуйте його на сервері: конфігурації для deploy ще немає.

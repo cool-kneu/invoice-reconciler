@@ -7,7 +7,7 @@ reflects_commit: "75dbb6a"
 
 # Architecture map: invoice-reconciler
 
-> **Цільовий фундамент**, а не опис наявного коду: на `75dbb6a` у репозиторії є лише `README.md` і `docs/`.
+> **Каркас зібрано, бізнес-логіки ще немає.** Карта описує наявну структуру та цільові правила для фіч.
 > Контексти, словник, події та будова модулів визначені в [bc-map.md](bc-map.md) і тут не переписуються.
 > Якщо карти розходяться щодо контекстів, правильним є `bc-map.md`.
 
@@ -23,7 +23,9 @@ reflects_commit: "75dbb6a"
 | Frontend | Blade, vanilla JavaScript, Tailwind (Vite) | [ADR-0001](adr/0001-stack.md) |
 | Deploy | VPS, Docker Compose | [ADR-0001](adr/0001-stack.md) |
 
-Команди (з’являться після каркаса):
+Команди виконуються в контейнерах через `make`: `make dev` (запуск), `make test` (PHPUnit і unittest), `make lint` (Pint, межі модулів, ruff, mypy).
+
+Те саме без `make` (так запускає CI):
 
 - PHP: `composer test` (PHPUnit), `vendor/bin/pint --test`
 - Python, з кореня репозиторію: `python3 -m unittest discover -s calc-service/tests -t calc-service`, `ruff check calc-service`, `mypy calc-service/app`
@@ -71,10 +73,10 @@ C4Container
 
 ## Conventions
 
-Прикладів у коді ще немає; перші з’являться з каркасом і першими фічами.
+Каркас дає лише структуру та перевірки; приклади дій, подій і listeners з’являться з першими фічами.
 
 - **Підключення модулів:** `bootstrap/app.php` вмикає event discovery для `app/Modules/*/Listeners` і підключає `app/Modules/*/Http/routes.php`.
-- **Межі модулів:** модуль не імпортує `Actions` і `Models` іншого модуля. Зв’язок лише через Laravel Events. Правило перевіряє архітектурний тест.
+- **Межі модулів:** з іншого модуля можна імпортувати лише `Events`; `Actions`, `Models`, `Listeners` та `Http` заборонені. `app/Shared/` не імпортує модулі. Зв’язок лише через Laravel Events. Правило перевіряє `tests/Architecture/ModuleBoundariesTest.php`.
 - **Події:** лише 8 подій з `bc-map.md`. Payload містить ID та DTO, не Eloquent-модель.
 - **Асинхронність:** listeners, що викликають LLM або `calc-service`, реалізують `ShouldQueue`. У `failed()` надсилають `ProcessingStepFailed`.
 - **Помилки:** доменні винятки успадковують базовий виняток із `Shared/`. JSON-відповіді мають вигляд `{"error": {"code": "...", "message": "..."}}`. Чужий запис повертає 404.
@@ -103,7 +105,7 @@ C4Container
 - **Shared primitives:** layout створює каркас; решта компонентів з’являється разом із фічами.
 - **State / data-fetching:** серверний рендеринг; статус сверки й трасування оновлюються polling через `fetch`.
 - **Views:** `resources/views/<context>/`, щоб не додавати папок у модулі.
-- **Closest UI precedent:** ще немає.
+- **Closest UI precedent:** `resources/views/home.blade.php` з layout `<x-layouts.app>`.
 
 ## Where things live
 
