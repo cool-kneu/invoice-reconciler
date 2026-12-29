@@ -32,3 +32,6 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 /calc-service/build/
+
+CLAUDE.local.md
+.claude/settings.local.json
