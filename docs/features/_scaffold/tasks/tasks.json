@@ -1,0 +1,137 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Створити Laravel 13 застосунок у корені репозиторію (через тимчасову папку, без перезапису README.md, docs/, .claude/, .idea/)",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "composer install проходить, php artisan about працює, наявні файли не змінені; .env не в git",
+      "files_hint": [
+        "composer.json",
+        "artisan",
+        "bootstrap/",
+        ".env.example",
+        ".gitignore"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Створити модулі за bc-map.md і Shared; підключити event discovery та routes; перенести User в Auth з ULID",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "структура папок збігається з bc-map.md, застосунок стартує",
+      "files_hint": [
+        "app/Modules/",
+        "app/Shared/",
+        "bootstrap/app.php",
+        "config/auth.php"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Docker Compose: web, worker, calc-service, PostgreSQL",
+      "layer": "scaffold",
+      "deps": [
+        "S1",
+        "S5"
+      ],
+      "acs": [],
+      "dod": "docker compose up піднімає всі сервіси, healthcheck проходить",
+      "files_hint": [
+        "compose.yaml",
+        "docker/"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "PostgreSQL і базові міграції Laravel (users з ULID, sessions, jobs, failed_jobs)",
+      "layer": "scaffold",
+      "deps": [
+        "S2",
+        "S3"
+      ],
+      "acs": [],
+      "dod": "migrate і migrate:rollback проходять на PostgreSQL",
+      "files_hint": [
+        "database/migrations/",
+        "config/database.php"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Каркас calc-service: FastAPI з healthcheck і тестом на unittest; ruff і mypy",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "unittest, ruff check і mypy проходять, сервіс стартує",
+      "files_hint": [
+        "calc-service/app/",
+        "calc-service/tests/",
+        "calc-service/pyproject.toml"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Тестовий каркас PHPUnit: smoke-тест і тест меж модулів; Pint",
+      "layer": "scaffold",
+      "deps": [
+        "S4"
+      ],
+      "acs": [],
+      "dod": "composer test і pint --test проходять; імпорт чужих Actions чи Models валить тест",
+      "files_hint": [
+        "tests/",
+        "phpunit.xml",
+        "composer.json"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Базовий Blade layout з Tailwind",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "npm run build проходить, головна сторінка рендериться з layout",
+      "files_hint": [
+        "resources/views/components/",
+        "resources/css/app.css",
+        "package.json"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "CI на GitHub Actions: збірка, тести, Pint, ruff, mypy",
+      "layer": "scaffold",
+      "deps": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "acs": [],
+      "dod": "конфіг валідний, команди збігаються з локальними",
+      "files_hint": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "CLAUDE.md з конвенцій architecture-map.md",
+      "layer": "scaffold",
+      "deps": [
+        "S2"
+      ],
+      "acs": [],
+      "dod": "документ відповідає карті",
+      "files_hint": [
+        "CLAUDE.md"
+      ]
+    }
+  ]
+}
